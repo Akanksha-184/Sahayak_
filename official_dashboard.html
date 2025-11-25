@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahayak - Official Dashboard</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <div class="background-animation"></div>
+
+    <div class="container dashboard-container">
+        <header class="header">
+            <div class="logo-container">
+                <i class="fas fa-hospital-alt logo-icon"></i> 
+                <h1 class="logo">Sahayak</h1>
+            </div>
+            <p class="tagline official-tagline"><i class="fas fa-user-tie"></i> Official Maintenance Overview</p>
+            
+            <nav class="navbar">
+                <a href="#" class="nav-link active"><i class="fas fa-chart-line"></i> Dashboard</a>
+                
+                <a href="#" class="nav-link profile-link" onclick="toggleProfileModal('Official User', 'official')">
+                    <i class="fas fa-user-circle"></i> Profile
+                </a>
+                
+                <a href="index.html" class="nav-link logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </header>
+
+        <main class="dashboard-main-section">
+            <h2>Active Maintenance Requests</h2>
+
+            <div class="controls-bar">
+                <div class="filter-group">
+                    <label for="category-filter"><i class="fas fa-filter"></i> Filter Category:</label>
+                    <select id="category-filter" onchange="renderDashboard()">
+                        <option value="All">All Categories</option>
+                        <option value="Medical">Medical (Pharmacy)</option>
+                        <option value="Non-Medical">Non-Medical (Facility)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="status-filter"><i class="fas fa-hourglass-half"></i> Filter Status:</label>
+                    <select id="status-filter" onchange="renderDashboard()">
+                        <option value="All">All Statuses</option>
+                        <option value="New">New</option>
+                        <option value="Assigned">Assigned</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="requests-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Description</th>
+                            <th>Location</th>
+                            <th><i class="fas fa-exclamation-circle"></i> Priority</th>
+                            <th>Category</th>
+                            <th><i class="fas fa-user-tag"></i> Assigned To</th>
+                            <th><i class="fas fa-info-circle"></i> Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="request-table-body">
+                        </tbody>
+                </table>
+            </div>
+            
+            <p id="no-requests" style="display:none; text-align:center; color:#7f8c8d; margin-top:30px;">
+                <i class="fas fa-check-circle"></i> No active requests matching the filters.
+            </p>
+        </main>
+        
+        <div id="assignment-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <h3>Assign Task</h3>
+                <p>Request ID: <span id="modal-request-id"></span></p>
+                <p>Category: <span id="modal-request-category"></span></p>
+                
+                <div class="input-group">
+                    <label for="assignee-select">Assign to Helper/Official:</label>
+                    <select id="assignee-select">
+                        </select>
+                </div>
+                <button class="btn primary-btn" onclick="performAssignment()">Assign & Update</button>
+                <p id="assignment-message" class="message-area" style="margin-top:15px;"></p>
+            </div>
+        </div>
+
+        <div id="profile-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="toggleProfileModal()">&times;</span>
+                <h3>User Profile</h3>
+                <p id="profile-user-info"></p>
+                <div id="profile-history-content">
+                    </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2023 Sahayak. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Start rendering when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+             // Load the dashboard
+             renderDashboard();
+        });
+    </script>
+</body>
+</html>

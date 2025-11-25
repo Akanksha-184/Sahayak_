@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahayak - Hospital Maintenance System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <i class="fas fa-hospital-alt logo-icon"></i> 
+                <h1 class="logo">Sahayak</h1>
+            </div>
+            <p class="tagline">Your Hospital's Reliable Maintenance Assistant</p>
+        </header>
+
+        <main class="login-sections">
+            
+            <div class="login-card staff-card">
+                <i class="fas fa-hospital-user icon"></i>
+                <h2>Staff Login</h2>
+                <p>Report medical or non-medical issues quickly.</p>
+                <form onsubmit="handleLogin('staff', event)">
+                    <div class="input-group">
+                        <input type="text" name="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn primary-btn">Login as Staff</button>
+                    <p class="role-message staff-msg"></p>
+                </form>
+            </div>
+
+            <div class="login-card helper-card">
+                <i class="fas fa-tools icon"></i>
+                <h2>Helper Login</h2>
+                <p>Manage assigned non-medical maintenance tasks.</p>
+                <form onsubmit="handleLogin('helper', event)">
+                    <div class="input-group">
+                        <input type="text" name="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn secondary-btn">Login as Helper</button>
+                    <p class="role-message helper-msg"></p>
+                </form>
+            </div>
+
+            <div class="login-card official-card">
+                <i class="fas fa-user-tie icon"></i>
+                <h2>Official Login</h2>
+                <p>Oversee all requests and manage medical tasks.</p>
+                <form onsubmit="handleLogin('official', event)">
+                    <div class="input-group">
+                        <input type="text" name="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" name="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn tertiary-btn">Login as Official</button>
+                    <p class="role-message official-msg"></p>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2023 Sahayak. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
